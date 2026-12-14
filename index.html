@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Cornelia Jagalski">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dist/css/main.css">
+    <script type="module" src="dist/js/script.js" defer></script>
+    <title>Chronos</title>
+</head>
+<body>
+    <article id="info-container">
+        <header>
+            <img src="assets/implec-logo.png" id="implec-logo" alt="implec Logo"/>
+            <p id="current-date"></p>
+            <p id="current-time">
+                <span id="current-hour"></span>:<span id="current-minute"></span>:<span id="current-second"></span>
+            </p>
+        </header>
+        <section id="now-running-container">
+            <span id="now-running-title" hidden>Arbeit läuft</span>  
+            <span id="now-running-time">
+                <span id="now-running-time-hour"></span>
+                <span id="now-running-time-minute"></span>
+                <span id="now-running-time-second"></span>
+            </span>
+        </section>
+        <form class="work-time-form">
+            <label for="regular-work-time">Regelmäßige Arbeitszeit:</label>
+            <input type="number" id="regular-work-time" min="0" max="8" value="8" step="0.5"> Std.
+            <button type="button" class="submit-button" id="regular-work-time-button">speichern</button>
+        </form>
+        <form class="work-days-form">
+            <fieldset>
+                <legend>Regelmäßige Arbeitstage:</legend>
+                <div class="grid-body">
+                    <label>
+                        <span>Mo.</span>
+                        <input type="checkbox" name="work-days" value="Mo." id="monday-box" checked>
+                    </label>
+                    <label>
+                        <span>Di.</span>
+                        <input type="checkbox" name="work-days" value="Di." id="tuesday-box" checked>
+                    </label>
+                    <label>
+                        <span>Mi.</span>
+                        <input type="checkbox" name="work-days" value="Mi." id="wednesday-box" checked>
+                    </label>
+                    <label>
+                        <span>Do.</span>
+                        <input type="checkbox" name="work-days" value="Do." id="thursday-box" checked>
+                    </label>
+                    <label>
+                        <span>Fr.</span>
+                        <input type="checkbox" name="work-days" value="Fr." id="friday-box" checked>
+                    </label>
+                    <label>
+                        <span>Sa.</span>
+                        <input type="checkbox" name="work-days" value="Sa." id="saturday-box">
+                    </label>
+                    <label>
+                        <span>So.</span>
+                        <input type="checkbox" name="work-days" value="So." id="sunday-box">
+                    </label>
+                    <button type="button" class="submit-button" id="regular-work-days-button">speichern</button>
+                </div>
+            </fieldset>
+        </form>
+        <section class="saldo-section">
+            <h2>Gesamt Saldo:</h2>
+            <div class="saldo-time">
+                <span id="saldo-hour">00</span>:<span id="saldo-minute">00</span>
+            </div>
+        </section>
+        <section class="button-section">
+            <button type="button" class="submit-button" id="start-button">Start</button>
+            <button type="button" class="submit-button" id="stop-button" disabled>Stop</button>
+        </section>
+    </article>
+    <article id="log-container">
+    </article>
+</body>
+</html>

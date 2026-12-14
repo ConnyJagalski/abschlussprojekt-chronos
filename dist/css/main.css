@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color: rgb(42, 0, 64);
+  display: flex;
+  gap: 10px;
+  height: 100vh;
+  padding: 10px;
+  font-size: 15px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  background-color: rgb(245, 245, 247);
+}
+body input, body select {
+  padding: 0 0 0 5px;
+  font-size: inherit;
+  border: none;
+  border-radius: 10px;
+}
+body input::-webkit-inner-spin-button, body select::-webkit-inner-spin-button {
+  -webkit-appearance: inner-spin-button;
+  opacity: 1;
+}
+body article {
+  border-radius: 10px;
+}
+body article#info-container {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  flex: 0.5;
+}
+body article#info-container header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+}
+body article#info-container header #implec-logo {
+  height: 20px;
+}
+body article#info-container #now-running-container {
+  display: flex;
+  justify-content: space-between;
+}
+body article#info-container form.work-time-form label {
+  display: block;
+  margin-bottom: 5px;
+}
+body article#info-container form.work-time-form #regular-work-time {
+  width: 50px;
+}
+body article#info-container form.work-days-form fieldset {
+  border: none;
+}
+body article#info-container form.work-days-form fieldset legend {
+  margin-bottom: 5px;
+}
+body article#info-container form.work-days-form fieldset .grid-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  border-radius: 10px;
+  place-items: center;
+}
+body article#info-container form.work-days-form fieldset .grid-body > label {
+  aspect-ratio: 1/0.7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  position: relative;
+  background-color: white;
+  width: 90%;
+  height: 90%;
+}
+body article#info-container form.work-days-form fieldset .grid-body > label input {
+  opacity: 0;
+  position: absolute;
+}
+body article#info-container form.work-days-form fieldset .grid-body > label:has(input:checked) {
+  background-color: rgb(42, 0, 64);
+  color: white;
+}
+body article#info-container form.work-days-form fieldset .grid-body > label:has(input:focus-visible) {
+  outline: 2px solid rgb(42, 0, 64);
+  outline-offset: 2px;
+}
+body article#info-container form.work-days-form fieldset .grid-body button {
+  grid-column: span 2;
+  width: 80%;
+  height: 80%;
+}
+body article#info-container .button-section {
+  display: flex;
+  justify-content: space-between;
+}
+body article#info-container .button-section button {
+  width: 85px;
+}
+body article#info-container .button-section button:disabled {
+  background-color: rgb(211, 211, 211);
+}
+body article#log-container {
+  background-color: rgb(42, 0, 64);
+  flex: 1;
+  color: rgb(245, 245, 247);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+body article#log-container .day-log {
+  background-color: rgb(26.0235294118%, 11.5294117647%, 33.7098039216%);
+  width: 100%;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+body article#log-container .day-log summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+body article#log-container .day-log summary::-webkit-details-marker {
+  display: none;
+}
+body article#log-container .day-log summary .chevron {
+  flex-shrink: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+body article#log-container .day-log[open] > summary .chevron {
+  transform: rotate(90deg);
+}
+body article#log-container .log-body {
+  margin-block: 20px;
+}
+body article#log-container .single-log, body article#log-container .log-footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  background-color: rgb(221, 0, 43);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: inherit;
+}
+
+/*# sourceMappingURL=main.css.map */

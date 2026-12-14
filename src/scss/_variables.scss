@@ -1,0 +1,21 @@
+// Colors
+$purple: rgb(42, 0, 64);
+$red: rgb(221, 0, 43);
+$light: rgb(245, 245, 247);
+$disabled: rgb(211, 211, 211);
+
+// Border
+$radius: 10px;
+
+//Font
+$font-big: 20px;
+$font-medium: 15px;
+$font-small: 10px;
+
+@mixin font-jakarta($weight: 400) {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}

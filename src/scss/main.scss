@@ -1,0 +1,196 @@
+@use "sass:color";
+@use "variables" as v;
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: v.$purple;
+    display: flex;
+    gap: 10px;
+    height: 100vh;
+    padding: 10px;
+    font-size: v.$font-medium;
+    @include v.font-jakarta;
+    background-color: v.$light;
+    
+    input, select {
+        padding: 0 0 0 5px;
+        font-size: inherit;
+        border: none;
+        border-radius: 10px;
+        
+        &::-webkit-inner-spin-button {
+            -webkit-appearance: inner-spin-button;
+            opacity: 1;
+        }
+    }
+    
+    article {
+        border-radius: v.$radius;
+        
+        &#info-container {
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            flex: 0.5;
+        
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: v.$font-small;
+        
+                #implec-logo {
+                    height: 20px;
+                }
+            }
+
+            #now-running-container {
+                display: flex;
+                justify-content: space-between;
+            };
+
+            form {
+                &.work-time-form {
+
+                    label {
+                        display: block;
+                        margin-bottom: 5px;
+                    }
+                    
+                    #regular-work-time {
+                        width: 50px;
+                    }
+                }
+
+                &.work-days-form {
+                    
+                    fieldset {
+                        border: none;
+                        
+                        legend {
+                            margin-bottom: 5px;
+                        }
+
+                        .grid-body {
+                            display: grid;
+                            grid-template-columns: repeat(3, 1fr);
+                            gap: 2px;
+                            border-radius: v.$radius;
+                            place-items: center;
+                            
+                            > label {
+                                aspect-ratio: 1 / 0.7;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                border-radius: v.$radius;
+                                position: relative;
+                                background-color: white;
+                                width: 90%;
+                                height: 90%;
+                                
+                                input {
+                                    opacity: 0;
+                                    position: absolute;
+                                }
+
+                                &:has(input:checked) {
+                                    background-color: v.$purple;
+                                    color: white;
+                                }
+
+                                &:has(input:focus-visible) {
+                                outline: 2px solid v.$purple;
+                                outline-offset: 2px;
+                                }
+                            }
+    
+                            button {
+                                grid-column: span 2;
+                                width: 80%;
+                                height: 80%;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .button-section {
+                display: flex;
+                justify-content: space-between;
+
+                button {
+                    width: 85px;
+
+                    &:disabled {
+                        background-color: v.$disabled;
+                    }
+                }
+            }
+        }
+    
+        &#log-container {
+            background-color: v.$purple;
+            flex: 1;
+            color: v.$light;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+
+            .day-log {
+                background-color: color.mix(v.$purple, v.$light, $weight: 88%);
+                width: 100%;
+                border-radius: 10px;
+                padding: 10px;
+                margin-bottom: 10px;
+
+                summary {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    list-style: none;
+                    cursor: pointer;
+
+                    &::-webkit-details-marker {
+                        display: none;
+                    }
+
+                    .chevron {
+                        flex-shrink: 0;
+                        transform-box: fill-box;
+                        transform-origin: center;
+                        transition: transform 0.2s ease;
+                    }
+                }
+
+                &[open] > summary .chevron {
+                    transform: rotate(90deg);
+                }
+            }
+
+            .log-body {
+                margin-block: 20px;
+            }
+
+            .single-log, .log-footer {
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+    }
+}
+
+button {
+    background-color: v.$red;
+    color: white;
+    border: none;
+    border-radius: v.$radius;
+    padding: 5px 10px;
+    font-size: inherit;
+}
